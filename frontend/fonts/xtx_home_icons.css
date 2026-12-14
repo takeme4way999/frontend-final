@@ -1,0 +1,14 @@
+/* 时间：2026-12-10 | 大模型：Codex（GPT-6） */
+@font-face {
+    font-family: "xtx_home_icons";
+    src: url("xtx_home_icons.woff2") format("woff2");
+    font-display: block;
+}
+.xtx_iconfont {
+    font-family: "xtx_home_icons";
+    font-size: 16px;
+    font-style: normal;
+}
+.xtx_icon_search::before { content: "\e6a8"; }
+.xtx_icon_star::before { content: "\e60c"; }
+.xtx_icon_edit::before { content: "\e645"; }

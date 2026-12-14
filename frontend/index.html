@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- 时间：2026-12-10 | 大模型：Codex（GPT-6） -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>同花顺 A股</title>
+    <meta name="theme-color" content="#f5f6f8">
+    <link rel="stylesheet" href="/fonts/xtx_home_icons.css">
+    <link rel="stylesheet" href="/css/xtx_theme.css">
+    <link rel="stylesheet" href="/css/xtx_home.css">
+    <link rel="stylesheet" href="/css/xtx_ai.css">
+    <script type="module" src="/js/xtx_app.js"></script>
+    <script type="module" src="/js/xtx_ai.js"></script>
+</head>
+<body data-page="home">
+<!-- 建立时间：2026-10-28 使用大模型：Kimi-K3 功能名称：同花顺首页布局仿制 -->
+
+<a class="xtx_skip" href="#xtx_main">跳到主要内容</a>
+
+<!-- ===== 顶部导航栏 ===== -->
+<header class="xtx_topbar">
+    <div class="xtx_topbar-inner">
+        <a class="xtx_logo" href="/" aria-label="同花顺首页"><img src="/images/xtx_home/thslog.png" width="282" height="79" alt="同花顺"></a>
+        <nav class="xtx_topnav" aria-label="顶部导航">
+            <a href="/" class="xtx_active" aria-current="page">A 股</a>
+            <a href="/xtx_market.html?type=index">指数</a>
+            <a href="/xtx_news.html">财经资讯</a>
+            <a href="/xtx_profile.html#xtx_watchlist">自选</a>
+        </nav>
+        <div class="xtx_search_wrap">
+            <form class="xtx_search xtx_global_search" action="/xtx_search.html" method="get" role="search">
+                <input name="q" type="search" placeholder="搜索股票 / 资讯" aria-label="搜索股票或资讯" autocomplete="off" maxlength="80" required>
+                <button type="submit" aria-label="搜索"><i class="xtx_iconfont xtx_icon_search" aria-hidden="true"></i></button>
+            </form>
+            <div class="xtx_search_history" hidden></div>
+        </div>
+        <button id="xtx_ai_open" class="xtx_ai-launch" type="button" aria-label="打开问财" aria-haspopup="dialog" aria-controls="xtx_ai_panel" aria-expanded="false">
+            <img class="xtx_ai-robot" src="/images/xtx_home/xtx_wencai_robot.png" width="282" height="264" alt="">
+            <img class="xtx_ai-wordmark" src="/images/xtx_home/xtx_wencai_logo.png" width="90" height="42" alt="">
+        </button>
+        <div class="xtx_topright">
+            <span class="xtx_simulated">教学项目</span>
+            <a href="/xtx_register.html">注册</a>
+            <a href="/xtx_login.html?next=%2Findex.html" class="xtx_btn-login xtx_top_login"><span>登录</span></a>
+        </div>
+    </div>
+</header>
+
+<!-- ===== 主容器 ===== -->
+<div class="xtx_wrap">
+
+    <!-- 左侧竖导航 -->
+    <aside class="xtx_sidenav" aria-label="市场导航">
+        <a href="/" class="xtx_active" aria-current="page">首页</a>
+        <a href="/xtx_market.html">行情</a>
+        <a href="/xtx_news.html">资讯</a>
+        <a href="/xtx_profile.html#xtx_watchlist">自选</a>
+        <a href="/xtx_admin.html">后台管理</a>
+    </aside>
+
+    <!-- 中间内容 -->
+    <main class="xtx_center" id="xtx_main" tabindex="-1">
+        <h1 class="xtx_sr">A 股市场</h1>
+
+        <!-- 指数摘要行 -->
+        <div class="xtx_indices" id="xtx_indices" role="group" aria-label="主要指数">
+            <p class="xtx_placeholder">正在加载指数…</p>
+        </div>
+
+        <!-- 走势图卡片 -->
+        <section class="xtx_chart-card" aria-labelledby="xtx_chart_label">
+            <div class="xtx_chart-main">
+                <div class="xtx_chart-head">
+                    <h2 id="xtx_chart_label">指数走势</h2>
+                    <div class="xtx_tabs" role="group" aria-label="走势区间" data-choice="走势区间">
+                        <button type="button" data-value="5" aria-pressed="false">近 5 日</button>
+                        <button type="button" data-value="20" aria-pressed="true">近 20 日</button>
+                        <button type="button" data-value="all" aria-pressed="false">全部</button>
+                    </div>
+                </div>
+                <div class="xtx_chart-meta" id="xtx_chart_meta"></div>
+                <div class="xtx_chart_area">
+                    <canvas role="img" aria-label="指数历史收盘走势与成交量"></canvas>
+                    <div class="xtx_chart_tip" hidden></div>
+                    <p class="xtx_chart_empty" hidden>暂无历史行情。</p>
+                </div>
+            </div>
+            <div class="xtx_chart-side">
+                <p id="xtx_trading_date">交易日加载中</p>
+                <div id="xtx_breadth" hidden></div>
+                <a id="xtx_index_detail" hidden>查看指数详情 →</a>
+            </div>
+        </section>
+
+        <!-- 图标导航：上图下文 -->
+        <nav class="xtx_iconnav" aria-label="快捷入口">
+            <a class="xtx_item" href="/xtx_news.html?category=market"><img src="/images/xtx_home/jtcsm.png" width="44" height="44" alt=""><span>市场观察</span></a>
+            <a class="xtx_item" href="/xtx_market.html?type=stock"><img src="/images/xtx_home/rzrj.png" width="44" height="44" alt=""><span>A 股行情</span></a>
+            <a class="xtx_item" href="#xtx_rank_section"><img src="/images/xtx_home/thsrb.png" width="44" height="44" alt=""><span>涨幅热榜</span></a>
+            <a class="xtx_item" href="/xtx_profile.html#xtx_watchlist"><img src="/images/xtx_home/lhb.png" width="44" height="44" alt=""><span>我的自选</span></a>
+            <a class="xtx_item" href="/xtx_news.html?category=industry"><img src="/images/xtx_home/kcb.png" width="44" height="44" alt=""><span>行业研究</span></a>
+            <a class="xtx_item" href="/xtx_news.html"><img src="/images/xtx_home/tzrl.png" width="44" height="44" alt=""><span>财经资讯</span></a>
+            <a class="xtx_item" href="/xtx_news.html?category=announcement"><img src="/images/xtx_home/ggsd.png" width="44" height="44" alt=""><span>公告速递</span></a>
+            <a class="xtx_item" href="/xtx_search.html?q=%E5%AE%9A%E6%9C%9F%E6%8A%A5%E5%91%8A&amp;type=articles"><img src="/images/xtx_home/yjbg.png" width="44" height="44" alt=""><span>业绩与财报</span></a>
+            <a class="xtx_item" href="/xtx_market.html?type=index"><img src="/images/xtx_home/xgsg.png" width="44" height="44" alt=""><span>指数行情</span></a>
+            <a class="xtx_item" href="/xtx_news.html?category=flash"><img src="/images/xtx_home/pmfx.png" width="44" height="44" alt=""><span>市场快讯</span></a>
+            <a class="xtx_item" href="/xtx_search.html?type=securities"><img src="/images/xtx_home/ztjj.png" width="44" height="44" alt=""><span>证券搜索</span></a>
+        </nav>
+
+        <!-- 概念标签行 -->
+        <div class="xtx_tags" role="navigation" aria-label="关键词搜索">
+            <a href="/xtx_search.html?q=%E7%AE%97%E5%8A%9B">算力</a>
+            <a href="/xtx_search.html?q=%E5%8D%8A%E5%AF%BC%E4%BD%93">半导体</a>
+            <a href="/xtx_search.html?q=%E6%96%B0%E8%83%BD%E6%BA%90%E6%B1%BD%E8%BD%A6">新能源汽车</a>
+            <a href="/xtx_search.html?q=%E5%82%A8%E8%83%BD">储能</a>
+            <a href="/xtx_search.html?q=%E6%B6%88%E8%B4%B9">消费</a>
+            <a href="/xtx_search.html?q=%E5%88%9B%E4%B8%9A%E6%9D%BF">创业板</a>
+            <a href="/xtx_search.html?q=%E4%B8%AD%E8%8A%AF%E5%9B%BD%E9%99%85">中芯国际</a>
+            <a href="/xtx_search.html?q=%E6%AF%94%E4%BA%9A%E8%BF%AA">比亚迪</a>
+            <a href="/xtx_search.html?q=%E6%8C%87%E6%95%B0">指数</a>
+            <a href="/xtx_search.html?q=%E5%9B%9E%E8%B4%AD">回购</a>
+            <a href="/xtx_search.html?q=%E6%88%90%E4%BA%A4%E9%87%8F">成交量</a>
+            <a href="/xtx_search.html?q=%E7%8E%B0%E9%87%91%E6%B5%81">现金流</a>
+        </div>
+
+        <!-- 资讯流：一左一右 -->
+        <div class="xtx_news-controls">
+            <div class="xtx_section-head">
+                <h2 id="xtx_news_title">财经资讯</h2>
+                <small>教学模拟</small>
+                <a href="/xtx_news.html">更多资讯 →</a>
+            </div>
+            <div class="xtx_tabs" role="group" aria-label="资讯分类" data-choice="资讯分类">
+                <button type="button" data-value="editorial" aria-pressed="true">全部</button>
+                <button type="button" data-value="market" aria-pressed="false">市场</button>
+                <button type="button" data-value="industry" aria-pressed="false">行业</button>
+                <button type="button" data-value="announcement" aria-pressed="false">公告</button>
+            </div>
+        </div>
+        <section class="xtx_news" id="xtx_home_articles" aria-labelledby="xtx_news_title" aria-live="polite">
+            <div class="xtx_col"><p class="xtx_placeholder">正在加载资讯…</p></div>
+            <div class="xtx_col"></div>
+        </section>
+    </main>
+
+    <!-- 右侧 7x24 快讯列表 -->
+    <aside class="xtx_flash" aria-labelledby="xtx_flash_title">
+        <div class="xtx_flash-head">
+            <h2 id="xtx_flash_title">快讯</h2>
+            <span>模拟</span>
+            <a href="/xtx_news.html?category=flash">全部 →</a>
+        </div>
+        <div class="xtx_tabs xtx_flash-tabs" role="group" aria-label="快讯分类" data-choice="快讯分类">
+            <button type="button" data-value="flash" aria-pressed="true">A 股</button>
+            <button type="button" data-value="market" aria-pressed="false">市场</button>
+            <button type="button" data-value="announcement" aria-pressed="false">公告</button>
+        </div>
+        <ul class="xtx_flash-list" id="xtx_flash" aria-live="polite">
+            <li class="xtx_placeholder">正在加载快讯…</li>
+        </ul>
+        <section class="xtx_rank-section" id="xtx_rank_section" aria-labelledby="xtx_rank_title">
+            <div class="xtx_section-head">
+                <h2 id="xtx_rank_title">A 股样本涨幅榜</h2>
+                <a href="/xtx_market.html?type=stock&amp;sort=up">全部 →</a>
+            </div>
+            <ol id="xtx_rank" class="xtx_rank-list">
+                <li class="xtx_placeholder">正在加载榜单…</li>
+            </ol>
+        </section>
+    </aside>
+</div>
+
+<footer class="xtx_footer">
+    <span>同花顺 Web · 高级网页设计 I 课程项目</span>
+    <nav aria-label="站点管理">
+        <a href="/xtx_search.html">全站搜索</a>
+        <a href="/xtx_profile.html">个人中心</a>
+        <a href="/xtx_admin_securities.html">证券管理</a>
+        <a href="/xtx_admin_articles.html">资讯管理</a>
+        <a href="/xtx_admin_users.html">用户管理</a>
+        <a href="/api-docs/">API 文档</a>
+    </nav>
+</footer>
+
+<!-- 右侧悬浮工具条 -->
+<div class="xtx_float">
+    <a href="/xtx_profile.html#xtx_watchlist"><i class="xtx_iconfont xtx_icon_star" aria-hidden="true"></i><span>自选</span></a>
+    <a href="/xtx_admin.html"><i class="xtx_iconfont xtx_icon_edit" aria-hidden="true"></i><span>后台</span></a>
+    <button type="button" class="xtx_back_top" aria-label="返回顶部" hidden><span aria-hidden="true">↑</span><span>顶部</span></button>
+</div>
+
+<dialog id="xtx_ai_panel" class="xtx_ai-panel" aria-labelledby="xtx_ai_title">
+    <header class="xtx_ai-header">
+        <img class="xtx_ai-robot" src="/images/xtx_home/xtx_wencai_robot.png" width="282" height="264" alt="">
+        <div>
+            <h2 id="xtx_ai_title"><img class="xtx_ai-wordmark" src="/images/xtx_home/xtx_wencai_logo.png" width="90" height="42" alt="问财"></h2>
+            <p>A 股盘后行情与教学资讯</p>
+        </div>
+        <button type="button" class="xtx_ai-close" aria-label="关闭问财" autofocus>
+            <svg class="xtx_ai-icon" aria-hidden="true"><use href="/images/xtx_icons.svg#xtx_close"></use></svg>
+        </button>
+    </header>
+    <div class="xtx_ai-body">
+        <section class="xtx_ai-welcome" aria-labelledby="xtx_ai_examples">
+            <h3 id="xtx_ai_examples">你想了解什么？</h3>
+            <p>选一个示例，或输入自己的问题。</p>
+            <div class="xtx_ai-prompts">
+                <button type="button" class="xtx_ai-prompt">怎么读首页的指数走势图？</button>
+                <button type="button" class="xtx_ai-prompt">站内三个指数最近一次收盘的表现如何？</button>
+                <button type="button" class="xtx_ai-prompt">成交量和成交额有什么区别？</button>
+                <button type="button" class="xtx_ai-prompt">站内最新资讯有哪些主题？</button>
+            </div>
+        </section>
+        <ol id="xtx_ai_log" class="xtx_ai-log" role="log" aria-label="问答记录" aria-live="polite"></ol>
+    </div>
+    <form id="xtx_ai_form" class="xtx_ai-compose">
+        <label for="xtx_ai_question" class="xtx_sr">输入问题</label>
+        <textarea id="xtx_ai_question" name="message" rows="2" maxlength="500" placeholder="输入关于行情、资讯或财经术语的问题" required></textarea>
+        <div class="xtx_ai-actions">
+            <span id="xtx_ai_status" class="xtx_ai-status" role="status">Enter 发送 · Shift + Enter 换行</span>
+            <a class="xtx_ai-login" href="/xtx_login.html?next=%2Findex.html%3Fxtx_ai%3D1" hidden>登录</a>
+            <button class="xtx_ai-send" type="submit" disabled>
+                发送
+                <svg class="xtx_ai-icon" aria-hidden="true"><use href="/images/xtx_icons.svg#xtx_arrow"></use></svg>
+            </button>
+        </div>
+    </form>
+</dialog>
+
+</body>
+</html>

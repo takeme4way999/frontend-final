@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- 时间：2026-12-07 | 大模型：Codex（GPT-6） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="同花顺 Web 课程项目，查看 A 股收盘行情和教学资讯。">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>数据仪表盘 · 同花顺 Web</title>
+  <link rel="stylesheet" href="/fonts/xtx_home_icons.css">
+  <link rel="stylesheet" href="/css/xtx_theme.css">
+  <link rel="stylesheet" href="/css/xutongxin.css">
+  <script type="module" src="/js/xtx_app.js"></script>
+</head>
+<body data-page="admin">
+<a class="xtx_skip" href="#xtx_main">跳到主要内容</a>
+<header class="xtx_topbar">
+    <div class="xtx_topbar-inner">
+        <a class="xtx_logo" href="/" aria-label="同花顺首页"><img src="/images/xtx_home/thslog.png" width="282" height="79" alt="同花顺"></a>
+        <nav class="xtx_topnav" aria-label="顶部导航">
+            <a href="/">A 股</a>
+            <a href="/xtx_market.html?type=index">指数</a>
+            <a href="/xtx_news.html">财经资讯</a>
+            <a href="/xtx_profile.html#xtx_watchlist">自选</a>
+        </nav>
+        <div class="xtx_search_wrap">
+            <form class="xtx_search xtx_global_search" action="/xtx_search.html" method="get" role="search">
+                <input name="q" type="search" placeholder="搜索股票 / 资讯" aria-label="搜索股票或资讯" autocomplete="off" maxlength="80" required>
+                <button type="submit" aria-label="搜索"><i class="xtx_iconfont xtx_icon_search" aria-hidden="true"></i></button>
+            </form>
+            <div class="xtx_search_history" hidden></div>
+        </div>
+        <div class="xtx_topright">
+            <span class="xtx_simulated">教学项目</span>
+            <a href="/xtx_register.html">注册</a>
+            <a href="/xtx_login.html" class="xtx_btn-login xtx_top_login"><span>登录</span></a>
+        </div>
+    </div>
+</header>
+<div class="xtx_workspace xtx_workspace-admin">
+  <nav class="xtx_sidenav xtx_admin-nav" aria-label="管理后台">
+    <a href="/xtx_admin.html" class="xtx_active" aria-current="page">仪表盘</a>
+    <a href="/xtx_admin_securities.html">证券管理</a>
+    <a href="/xtx_admin_articles.html">资讯管理</a>
+    <a href="/xtx_admin_users.html">用户管理</a>
+    <a href="/api-docs/">API 文档</a>
+    <a href="/">返回市场</a>
+  </nav>
+  <div class="xtx_page">
+    <main id="xtx_main" class="xtx_main" tabindex="-1">
+  <div class="xtx_page_heading"><div><h1>数据仪表盘</h1><p>查看 MySQL 中的证券、资讯、用户和自选数据。</p></div></div>
+  <div id="xtx_admin_notice" aria-live="polite"></div>
+  <div id="xtx_admin_content" hidden><div class="xtx_metrics" id="xtx_metrics"></div>
+    <section class="xtx_panel xtx_stats_panel"><div class="xtx_panel_header"><div><h2>资讯分类分布</h2><p>各类资讯的当前篇数</p></div><button class="xtx_button" id="xtx_refresh_stats">刷新数据</button></div><div class="xtx_stats_chart"><canvas aria-label="市场、行业、公告、快讯的资讯数量条形图" role="img"></canvas></div><div id="xtx_stats_data"></div></section>
+  </div></main>
+    <footer class="xtx_footer"><span>同花顺 Web <i></i> 高级网页设计 I 课程项目</span><span>课程演示</span>
+    </footer>
+  </div>
+</div>
+<button class="xtx_icon_button xtx_back_top" type="button" aria-label="返回顶部" hidden><svg class="xtx_icon" aria-hidden="true"><use href="/images/xtx_icons.svg#xtx_up"></use></svg></button>
+<div class="xtx_toast_space" aria-live="polite"></div>
+</body></html>

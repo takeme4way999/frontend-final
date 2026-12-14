@@ -1,0 +1,25 @@
+{
+  "_comment": "时间：2026-12-07 | 大模型：Codex（GPT-6）",
+  "name": "xtx-tonghuashun-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node scripts/xtx_init_db.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scarfSettings": {
+    "enabled": false
+  },
+  "dependencies": {
+    "@redis/client": "^6.4.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.0",
+    "swagger-ui-dist": "^5.36.0"
+  }
+}

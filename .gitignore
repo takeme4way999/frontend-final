@@ -1,0 +1,7 @@
+# 时间：2026-12-07 | 大模型：Codex（GPT-6）
+node_modules/
+.env
+.env.*
+!.env.example
+.xtx-local/
+*.log
